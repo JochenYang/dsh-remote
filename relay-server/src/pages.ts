@@ -204,10 +204,10 @@ export function adminHtml(): string {
   .btn-ghost:hover:not(:disabled) { color: var(--text); }
   .btn-danger { color: var(--bad); border-color: rgba(255, 133, 146, .26); background: var(--bad-bg); }
   .btn-danger:hover:not(:disabled) { background: rgba(255, 133, 146, .16); border-color: rgba(255, 133, 146, .44); }
-  .btn-danger-solid { color: #fff; border-color: rgba(255, 255, 255, .12); background: #e26070; }
-  .btn-danger-solid:hover:not(:disabled) { background: #ee6f7f; border-color: rgba(255, 255, 255, .2); }
-  .btn-primary { color: #fff; border-color: rgba(255, 255, 255, .12); background: linear-gradient(180deg, #7d9bff, #5d7ef2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 10px 24px rgba(62, 93, 240, .22); }
-  .btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
+  .btn-danger-solid { color: #fff; border-color: rgba(255, 255, 255, .12); background: #b42318; }
+  .btn-danger-solid:hover:not(:disabled) { background: #c53030; border-color: rgba(255, 255, 255, .2); }
+  .btn-primary { color: #fff; border-color: rgba(255, 255, 255, .12); background: linear-gradient(180deg, #3a5dd9, #2f4ec4); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 10px 24px rgba(42, 67, 170, .26); }
+  .btn-primary:hover:not(:disabled) { background: linear-gradient(180deg, #4165e3, #3556c9); }
   button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid #a9bcff; outline-offset: 2px; }
   .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 28px; }
   .stat { position: relative; overflow: hidden; padding: 15px 17px 14px; border-radius: 14px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(19, 27, 43, .9), rgba(14, 21, 34, .92)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .028); }
@@ -245,7 +245,7 @@ export function adminHtml(): string {
   .id-row { display: flex; align-items: center; gap: 5px; margin-top: 5px; flex-wrap: wrap; }
   .id-label { color: var(--text-3); font-size: 11px; }
   .id-chip { padding: 1px 6px; border-radius: 6px; border: 1px solid rgba(148, 163, 184, .1); background: rgba(148, 163, 184, .06); color: #9eafc9; font-family: var(--mono); font-size: 10.5px; letter-spacing: .01em; overflow-wrap: anywhere; }
-  .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border: 0; border-radius: 6px; background: transparent; color: var(--text-3); cursor: pointer; transition: background .15s ease, color .15s ease; }
+  .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 0; border-radius: 6px; background: transparent; color: var(--text-3); cursor: pointer; transition: background .15s ease, color .15s ease; }
   .icon-btn:hover { background: rgba(148, 163, 184, .12); color: var(--text); }
   .device-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
   .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 18px; margin-top: 15px; padding-top: 13px; border-top: 1px solid var(--line); }
@@ -304,7 +304,7 @@ export function adminHtml(): string {
   .text-input::placeholder { color: #66758b; }
   .text-input:focus { border-color: rgba(134, 161, 255, .7); box-shadow: 0 0 0 4px rgba(98, 132, 244, .13); }
   .input-wrap .text-input { padding-right: 58px; }
-  .pw-toggle { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); height: 28px; padding: 0 8px; border: 0; border-radius: 7px; background: transparent; color: var(--text-3); font-size: 11px; cursor: pointer; }
+  .pw-toggle { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); min-height: 34px; padding: 0 10px; border: 0; border-radius: 7px; background: transparent; color: var(--text-3); font-size: 11px; cursor: pointer; }
   .pw-toggle:hover { color: var(--text); background: rgba(148, 163, 184, .1); }
   .login-btn { width: 100%; height: 42px; margin-top: 14px; }
   .login-error { margin-top: 10px; color: var(--bad); font-size: 12px; line-height: 1.5; min-height: 18px; }
@@ -317,7 +317,7 @@ export function adminHtml(): string {
   .confirm-head h2 { margin: 1px 0 5px; font-size: 15px; font-weight: 600; }
   .confirm-head p { margin: 0; color: var(--text-2); font-size: 12.5px; line-height: 1.7; }
   .confirm-actions { display: flex; justify-content: flex-end; gap: 8px; }
-  .toast { position: fixed; left: 50%; bottom: 24px; z-index: 30; max-width: calc(100vw - 32px); transform: translate(-50%, 10px); opacity: 0; pointer-events: none; padding: 10px 15px; border-radius: 11px; border: 1px solid var(--line-2); background: #182235; color: var(--text); font-size: 12px; box-shadow: 0 18px 45px rgba(0, 0, 0, .42); transition: opacity .18s ease, transform .18s ease; }
+  .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 30; max-width: calc(100vw - 32px); transform: translate(-50%, 10px); opacity: 0; pointer-events: none; padding: 10px 15px; border-radius: 11px; border: 1px solid var(--line-2); background: #182235; color: var(--text); font-size: 12px; box-shadow: 0 18px 45px rgba(0, 0, 0, .42); transition: opacity .18s ease, transform .18s ease; }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
   @media (max-width: 860px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 600px) {
@@ -340,6 +340,11 @@ export function adminHtml(): string {
     .pair-code { font-size: 20px; }
     .login-card { padding: 23px 19px 20px; }
     .confirm-actions .btn { flex: 1; }
+    .btn { min-height: 44px; }
+    .filter-tab { min-height: 44px; }
+    .icon-btn { width: 44px; height: 44px; margin: -8px -6px -8px 0; }
+    .pw-toggle { min-height: 44px; padding: 0 12px; }
+    .input-wrap .text-input { height: 48px; }
   }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>
@@ -466,6 +471,7 @@ export function adminHtml(): string {
   var confirmText = document.getElementById('confirmText');
   var confirmOk = document.getElementById('confirmOk');
   var timer = null;
+  var loadSeq = 0;
   var toastTimer = null;
   var lastState = null;
   var filter = 'all';
@@ -499,23 +505,61 @@ export function adminHtml(): string {
   function since(ms) { if (!ms) return '—'; var s = Math.max(1, Math.floor((Date.now() - ms) / 1000)); if (s < 60) return s + ' 秒前'; if (s < 3600) return Math.floor(s / 60) + ' 分钟前'; if (s < 86400) return Math.floor(s / 3600) + ' 小时前'; return Math.floor(s / 86400) + ' 天前'; }
   function esc(value) { return String(value).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function formatCode(code) { var c = String(code || ''); return c.length === 6 ? c.slice(0, 3) + ' ' + c.slice(3) : c; }
-  function copyText(text) { return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { try { var area = document.createElement('textarea'); area.value = text; area.setAttribute('readonly', ''); area.style.position = 'fixed'; area.style.opacity = '0'; document.body.appendChild(area); area.select(); var ok = document.execCommand('copy'); area.remove(); return ok; } catch (e) { return false; } }); }
+  function fallbackCopy(text) {
+    try {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      var ok = document.execCommand('copy');
+      area.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
   function renderStats(devices) { var online = 0, phones = 0, pairs = 0; devices.forEach(function (d) { if (d.online) online++; phones += d.phoneSessions || 0; if (d.pairActive) pairs++; }); document.getElementById('statTotal').textContent = String(devices.length); document.getElementById('statOnline').textContent = String(online); document.getElementById('statPhones').textContent = String(phones); document.getElementById('statPairs').textContent = String(pairs); }
-  function renderTabs(devices) { var online = devices.filter(function (d) { return d.online; }).length; var offline = devices.length - online; var defs = [['all', '全部', devices.length], ['online', '在线', online], ['offline', '离线', offline]]; if (devices.length === 0) { tabsEl.style.display = 'none'; return; } tabsEl.style.display = 'inline-flex'; tabsEl.innerHTML = defs.map(function (d) { var active = filter === d[0]; return '<button type="button" class="filter-tab' + (active ? ' active' : '') + '" data-filter="' + d[0] + '" aria-pressed="' + (active ? 'true' : 'false') + '">' + d[1] + '<span class="count">' + d[2] + '</span></button>'; }).join(''); var buttons = tabsEl.querySelectorAll('button'); for (var i = 0; i < buttons.length; i++) buttons[i].addEventListener('click', function () { filter = this.getAttribute('data-filter'); if (lastState) renderState(lastState); }); }
-  function tokenSection(d) { var activeCount = d.tokenActive || 0; var total = d.tokenTotal || 0; var tokens = d.tokens || []; var hidden = total - tokens.length; var head = '<summary><span class="tokens-summary-left"><span class="tokens-title">访问令牌</span><span class="token-counts"><span class="token-badge is-ok">' + activeCount + ' 活跃</span><span class="token-badge">共 ' + total + ' 条</span></span></span><span class="tokens-chevron">' + CHEVRON + '</span></summary>'; if (tokens.length === 0) return '<details class="tokens">' + head + '<div class="token-empty">无令牌记录</div></details>'; var rows = '<div class="token-table-wrap"><table><thead><tr><th scope="col">令牌指纹（sha256 前缀）</th><th scope="col">签发时间</th><th scope="col">状态</th></tr></thead><tbody>'; for (var j = 0; j < tokens.length; j++) { var t = tokens[j]; var state = t.revokedAt ? '<span class="token-state is-revoked">已吊销 · ' + esc(since(t.revokedAt)) + '</span>' : '<span class="token-state is-active">有效</span>'; rows += '<tr><td class="mono">' + esc(t.sha) + '</td><td>' + esc(fmtTime(t.createdAt)) + '</td><td>' + state + '</td></tr>'; } rows += '</tbody></table></div>'; if (hidden > 0) rows += '<div class="token-note">已折叠 ' + hidden + ' 条更早的已吊销记录（30 天后自动清理）</div>'; return '<details class="tokens">' + head + rows + '</details>'; }
+  function renderTabs(devices) {
+    var online = devices.filter(function (d) { return d.online; }).length;
+    var offline = devices.length - online;
+    var defs = [['all', '全部', devices.length], ['online', '在线', online], ['offline', '离线', offline]];
+    if (devices.length === 0) { tabsEl.style.display = 'none'; tabsEl.innerHTML = ''; return; }
+    tabsEl.style.display = 'inline-flex';
+    var hadFocus = tabsEl.contains(document.activeElement);
+    var html = defs.map(function (d) {
+      var active = filter === d[0];
+      return '<button type="button" class="filter-tab' + (active ? ' active' : '') + '" data-filter="' + d[0] + '" aria-pressed="' + (active ? 'true' : 'false') + '">' + d[1] + '<span class="count">' + d[2] + '</span></button>';
+    }).join('');
+    if (tabsEl.innerHTML !== html) {
+      tabsEl.innerHTML = html;
+      var buttons = tabsEl.querySelectorAll('button');
+      for (var i = 0; i < buttons.length; i++) buttons[i].addEventListener('click', function () { filter = this.getAttribute('data-filter'); if (lastState) renderState(lastState); });
+    }
+    if (hadFocus) { var activeTab = tabsEl.querySelector('[data-filter="' + filter + '"]'); if (activeTab) activeTab.focus(); }
+  }
+  function tokenSection(d) { var activeCount = d.tokenActive || 0; var total = d.tokenTotal || 0; var tokens = d.tokens || []; var hidden = total - tokens.length; var head = '<summary data-focus-key="tokens-' + esc(d.deviceId) + '"><span class="tokens-summary-left"><span class="tokens-title">访问令牌</span><span class="token-counts"><span class="token-badge is-ok">' + activeCount + ' 活跃</span><span class="token-badge">共 ' + total + ' 条</span></span></span><span class="tokens-chevron">' + CHEVRON + '</span></summary>'; if (tokens.length === 0) return '<details class="tokens" data-token-device="' + esc(d.deviceId) + '">' + head + '<div class="token-empty">无令牌记录</div></details>'; var rows = '<div class="token-table-wrap"><table><thead><tr><th scope="col">令牌指纹（sha256 前缀）</th><th scope="col">签发时间</th><th scope="col">状态</th></tr></thead><tbody>'; for (var j = 0; j < tokens.length; j++) { var t = tokens[j]; var state = t.revokedAt ? '<span class="token-state is-revoked">已吊销 · ' + esc(since(t.revokedAt)) + '</span>' : '<span class="token-state is-active">有效</span>'; rows += '<tr><td class="mono">' + esc(t.sha) + '</td><td>' + esc(fmtTime(t.createdAt)) + '</td><td>' + state + '</td></tr>'; } rows += '</tbody></table></div>'; if (hidden > 0) rows += '<div class="token-note">已折叠 ' + hidden + ' 条更早的已吊销记录（30 天后自动清理）</div>'; return '<details class="tokens" data-token-device="' + esc(d.deviceId) + '">' + head + rows + '</details>'; }
   function fact(label, valueHtml) { return '<div class="fact"><span class="fact-label">' + label + '</span><span class="fact-value">' + valueHtml + '</span></div>'; }
 
   function deviceHtml(d) {
     var status = d.online ? '<span class="status-pill status-online">在线</span>' : (d.hostName ? '<span class="status-pill status-offline">离线</span>' : '<span class="status-pill status-unlinked">未连接</span>');
     var idShort = d.deviceId.slice(0, 10) + '…' + d.deviceId.slice(-4);
-    var actions = d.online ? '<button type="button" class="btn btn-ghost" data-action="disconnect" data-device="' + esc(d.deviceId) + '">断开手机</button><button type="button" class="btn btn-danger" data-action="revoke" data-device="' + esc(d.deviceId) + '">吊销设备</button>' : '<button type="button" class="btn btn-danger" data-action="remove" data-device="' + esc(d.deviceId) + '">删除设备</button>';
+    var actions = d.online
+      ? '<button type="button" class="btn btn-ghost" data-action="disconnect" data-focus-key="disconnect-' + esc(d.deviceId) + '" data-device="' + esc(d.deviceId) + '">断开手机</button>' + '<button type="button" class="btn btn-danger" data-action="revoke" data-focus-key="revoke-' + esc(d.deviceId) + '" data-device="' + esc(d.deviceId) + '">吊销设备</button>'
+      : '<button type="button" class="btn btn-danger" data-action="remove" data-focus-key="remove-' + esc(d.deviceId) + '" data-device="' + esc(d.deviceId) + '">删除设备</button>';
     var pair;
-    if (d.pairActive && d.pairCode) { var remaining = Math.max(1, Math.ceil((d.pairExpiresAt - Date.now()) / 60000)); pair = '<div class="pair-panel"><div><span class="pair-label">当前配对码</span><span class="pair-code">' + esc(formatCode(d.pairCode)) + '</span><div class="pair-meta">有效期至 ' + esc(fmtTime(d.pairExpiresAt)) + ' · 剩余约 ' + remaining + ' 分钟</div></div><div class="pair-side"><a class="pair-link" href="/pair" target="_blank" rel="noreferrer">打开配对页 ' + ARROW + '</a></div></div>'; }
+    if (d.pairActive && d.pairCode) { var remaining = Math.max(1, Math.ceil((d.pairExpiresAt - Date.now()) / 60000)); pair = '<div class="pair-panel"><div><span class="pair-label">当前配对码</span><span class="pair-code">' + esc(formatCode(d.pairCode)) + '</span><div class="pair-meta">有效期至 ' + esc(fmtTime(d.pairExpiresAt)) + ' · 剩余约 ' + remaining + ' 分钟</div></div><div class="pair-side"><a class="pair-link" data-focus-key="pair-' + esc(d.deviceId) + '" href="/pair" target="_blank" rel="noreferrer">打开配对页 ' + ARROW + '</a></div></div>'; }
     else if (d.online) { pair = '<div class="pair-panel is-muted"><div><span class="pair-label">配对码</span><span class="pair-code is-muted">暂无可用配对码</span><div class="pair-meta">在桌面端「设置 → 手机连接」点击刷新生成新的配对码。</div></div></div>'; }
     else { pair = '<div class="pair-panel is-muted"><div><span class="pair-label">配对码</span><span class="pair-code is-muted">设备离线</span><div class="pair-meta">桌面端重新连接中继后会生成新的配对码。</div></div></div>'; }
     var phones = d.phoneSessions > 0 ? '<strong>' + d.phoneSessions + '</strong> 个在线' : '无在线会话';
     var connected = d.online && d.connectedAt ? since(d.connectedAt) + '接入' : '—';
-    return '<article class="device-card" data-online="' + (d.online ? 'true' : 'false') + '"><div class="device-head"><div class="device-identity"><div class="device-title"><h3>' + esc(d.hostName || '未命名主机') + '</h3>' + status + '</div><div class="id-row"><span class="id-label">设备 ID</span><code class="id-chip" title="' + esc(d.deviceId) + '">' + esc(idShort) + '</code><button type="button" class="icon-btn" data-copy="' + esc(d.deviceId) + '" aria-label="复制完整设备 ID" title="复制完整设备 ID">' + COPY_ICON + '</button></div></div><div class="device-actions">' + actions + '</div></div><div class="facts">' + fact('注册时间', esc(fmtTime(d.createdAt))) + fact('最后心跳', d.lastSeen ? esc(since(d.lastSeen)) : '—') + fact('手机会话', phones) + fact('本次连接', esc(connected)) + '</div>' + pair + tokenSection(d) + '</article>';
+    return '<article class="device-card" data-online="' + (d.online ? 'true' : 'false') + '"><div class="device-head"><div class="device-identity"><div class="device-title"><h3>' + esc(d.hostName || '未命名主机') + '</h3>' + status + '</div><div class="id-row"><span class="id-label">设备 ID</span><code class="id-chip" title="' + esc(d.deviceId) + '">' + esc(idShort) + '</code><button type="button" class="icon-btn" data-copy="' + esc(d.deviceId) + '" data-focus-key="copy-' + esc(d.deviceId) + '" aria-label="复制完整设备 ID" title="复制完整设备 ID">' + COPY_ICON + '</button></div></div><div class="device-actions">' + actions + '</div></div><div class="facts">' + fact('注册时间', esc(fmtTime(d.createdAt))) + fact('最后心跳', d.lastSeen ? esc(since(d.lastSeen)) : '—') + fact('手机会话', phones) + fact('本次连接', esc(connected)) + '</div>' + pair + tokenSection(d) + '</article>';
   }
 
   function renderState(state) {
@@ -525,15 +569,31 @@ export function adminHtml(): string {
     sub.textContent = devices.length ? '共 ' + devices.length + ' 台设备 · ' + online + ' 台主机在线' : '等待桌面端连接中继';
     syncText.textContent = state.now ? '更新于 ' + fmtClock(state.now) : '已同步';
     syncPill.classList.remove('is-error');
+    var activeEl = document.activeElement;
+    var activeKey = activeEl && panelEl.contains(activeEl) ? activeEl.getAttribute('data-focus-key') : null;
+    var openTokens = {};
+    var openDetails = panelEl.querySelectorAll('details.tokens[open]');
+    for (var oi = 0; oi < openDetails.length; oi++) openTokens[openDetails[oi].getAttribute('data-token-device')] = true;
     renderStats(devices);
     renderTabs(devices);
-    if (devices.length === 0) { panelEl.innerHTML = '<div class="empty-state"><div class="empty-icon">' + EMPTY_ICON + '</div><h3>还没有设备连接</h3><p>在桌面端 DSH 打开「设置 → 手机连接」，填写中继地址与令牌并连接。桌面端注册后，会出现在这里。</p></div>'; return; }
+    if (devices.length === 0) {
+      panelEl.innerHTML = '<div class="empty-state"><div class="empty-icon">' + EMPTY_ICON + '</div><h3>还没有设备连接</h3><p>在桌面端 DSH 打开「设置 → 手机连接」，填写中继地址与令牌并连接。桌面端注册后，会出现在这里。</p></div>';
+      return;
+    }
     var shown = devices.filter(function (d) { if (filter === 'online') return d.online; if (filter === 'offline') return !d.online; return true; });
-    if (shown.length === 0) { panelEl.innerHTML = '<div class="empty-state"><div class="empty-icon">' + EMPTY_ICON + '</div><h3>没有匹配的设备</h3><p>当前筛选条件下暂无设备，试试切换到「全部」。</p></div>'; return; }
+    if (shown.length === 0) {
+      panelEl.innerHTML = '<div class="empty-state"><div class="empty-icon">' + EMPTY_ICON + '</div><h3>没有匹配的设备</h3><p>当前筛选条件下暂无设备，试试切换到「全部」。</p></div>';
+      return;
+    }
     panelEl.innerHTML = shown.map(deviceHtml).join('');
+    var details = panelEl.querySelectorAll('details.tokens');
+    for (var di = 0; di < details.length; di++) { if (openTokens[details[di].getAttribute('data-token-device')]) details[di].open = true; }
     attachActions();
+    if (activeKey) {
+      var candidates = panelEl.querySelectorAll('[data-focus-key]');
+      for (var fi = 0; fi < candidates.length; fi++) { if (candidates[fi].getAttribute('data-focus-key') === activeKey) { candidates[fi].focus(); break; } }
+    }
   }
-
   function attachActions() {
     var copyButtons = panelEl.querySelectorAll('button[data-copy]');
     for (var c = 0; c < copyButtons.length; c++) copyButtons[c].addEventListener('click', function () { var value = this.getAttribute('data-copy'); copyText(value).then(function (ok) { showToast(ok ? '设备 ID 已复制' : '复制失败，请手动选择'); }); });
@@ -552,8 +612,31 @@ export function adminHtml(): string {
 
   function loadState() {
     if (timer) { clearTimeout(timer); timer = null; }
+    var seq = ++loadSeq;
     refreshBtn.disabled = true;
-    return fetch('/admin/api/state', { headers: { 'Accept': 'application/json' } }).then(function (r) { if (r.status === 401) throw { code: 'UNAUTHORIZED' }; if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (state) { setError(''); setView('app'); renderState(state); timer = setTimeout(loadState, 8000); }).catch(function (e) { if (e && e.code === 'UNAUTHORIZED') { if (view !== 'login') setView('login'); return; } if (view === 'app') { setError('无法加载中继状态：' + (e.message || e)); syncPill.classList.add('is-error'); syncText.textContent = '同步失败'; timer = setTimeout(loadState, 8000); } else if (view === 'boot') { setView('login'); setLoginError('无法连接中继服务，请稍后重试'); } }).finally(function () { refreshBtn.disabled = false; });
+    return fetch('/admin/api/state', { headers: { 'Accept': 'application/json' } }).then(function (r) {
+      if (r.status === 401) throw { code: 'UNAUTHORIZED' };
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (state) {
+      if (seq !== loadSeq) return;
+      setError('');
+      setView('app');
+      renderState(state);
+      timer = setTimeout(loadState, 8000);
+    }).catch(function (e) {
+      if (seq !== loadSeq) return;
+      if (e && e.code === 'UNAUTHORIZED') { if (view !== 'login') setView('login'); return; }
+      if (view === 'app') {
+        setError('无法加载中继状态：' + (e.message || e));
+        syncPill.classList.add('is-error');
+        syncText.textContent = '同步失败';
+        timer = setTimeout(loadState, 8000);
+      } else if (view === 'boot') {
+        setView('login');
+        setLoginError('无法连接中继服务，请稍后重试');
+      }
+    }).finally(function () { if (seq === loadSeq) refreshBtn.disabled = false; });
   }
   function login() {
     var password = pwInput.value; if (!password) { setLoginError('请输入管理口令'); pwInput.focus(); return; }
@@ -563,7 +646,27 @@ export function adminHtml(): string {
   loginForm.addEventListener('submit', function (event) { event.preventDefault(); login(); });
   pwToggle.addEventListener('click', function () { var show = pwInput.type === 'password'; pwInput.type = show ? 'text' : 'password'; pwToggle.textContent = show ? '隐藏' : '显示'; pwToggle.setAttribute('aria-label', show ? '隐藏口令' : '显示口令'); pwInput.focus(); });
   refreshBtn.addEventListener('click', function () { void loadState(); });
-  logoutBtn.addEventListener('click', function () { logoutBtn.disabled = true; fetch('/admin/logout', { method: 'POST' }).catch(function () {}).finally(function () { logoutBtn.disabled = false; pwInput.value = ''; setLoginError(''); setView('login'); }); });
+  logoutBtn.addEventListener('click', function () {
+    logoutBtn.disabled = true;
+    if (timer) { clearTimeout(timer); timer = null; }
+    var seq = ++loadSeq;
+    fetch('/admin/logout', { method: 'POST' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); }).then(function () {
+      if (seq !== loadSeq) return;
+      refreshBtn.disabled = false;
+      logoutBtn.disabled = false;
+      pwInput.value = '';
+      setLoginError('');
+      setError('');
+      setView('login');
+    }).catch(function (e) {
+      if (seq !== loadSeq) return;
+      logoutBtn.disabled = false;
+      refreshBtn.disabled = false;
+      setError('退出失败：' + (e.message || e));
+      showToast('退出失败，请重试');
+      if (view === 'app') timer = setTimeout(loadState, 8000);
+    });
+  });
   void loadState();
 })();
 </script>
