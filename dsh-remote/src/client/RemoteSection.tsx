@@ -23,17 +23,20 @@ const STYLES = `
   box-sizing: border-box;
   --dr-text: var(--dsw-alias-label-primary, #0f1115);
   --dr-text-2: var(--dsw-alias-label-secondary, #61666b);
-  --dr-text-3: var(--dsw-alias-label-tertiary, #81858c);
+  --dr-text-3: var(--dsw-alias-label-tertiary, #5f6b7a);
   --dr-border: var(--dsw-alias-border-l2, rgba(0, 0, 0, .1));
   --dr-border-strong: var(--dsw-alias-border-l4, rgba(0, 0, 0, .16));
   --dr-surface: var(--dsw-alias-bg-layer-1, #ffffff);
   --dr-surface-2: var(--dsw-alias-bg-layer-3, #f5f6f8);
   --dr-module: var(--dsw-alias-bg-module-platform, #f3f5f8);
-  --dr-accent: var(--dsw-alias-state-business-primary, #4c6ef5);
-  --dr-link: var(--dsw-alias-link, #4c6ef5);
-  --dr-ok: var(--dsw-alias-state-success-primary, #1f8f55);
-  --dr-warn: var(--dsw-alias-state-warn-primary, #d98e2b);
-  --dr-bad: var(--dsw-alias-state-error-primary, #c94b4b);
+  --dr-accent: var(--dsw-alias-state-business-primary, #2f4ec4);
+  --dr-accent-fill: var(--dsw-alias-button-primary-fill, #2f4ec4);
+  --dr-accent-hover: var(--dsw-alias-button-primary-hover, #2646b8);
+  --dr-accent-fg: var(--dsw-alias-label-primary-foreground, #ffffff);
+  --dr-link: var(--dsw-alias-link, #2f4ec4);
+  --dr-ok: var(--dsw-alias-state-success-primary, #18794e);
+  --dr-warn: var(--dsw-alias-state-warn-primary, #8a4b00);
+  --dr-bad: var(--dsw-alias-state-error-primary, #b42318);
   --dr-radius: var(--dsw-radius-md, 12px);
   --dr-radius-lg: var(--dsw-radius-lg, 16px);
   display: flex;
@@ -81,13 +84,13 @@ const STYLES = `
 .dsr-field + .dsr-field { margin-top: 12px; }
 .dsr-label { color: var(--dr-text-2); font-size: 12px; font-weight: 550; }
 .dsr-input-wrap { position: relative; }
-.dsr-input { width: 100%; height: 38px; padding: 0 11px; border: 1px solid var(--dr-border-strong); border-radius: var(--dr-radius); background: var(--dr-surface-2); color: var(--dr-text); font: inherit; font-size: 13px; outline: none; transition: border-color .15s ease, box-shadow .15s ease; }
+.dsr-input { width: 100%; height: 40px; padding: 0 11px; border: 1px solid var(--dr-border-strong); border-radius: var(--dr-radius); background: var(--dr-surface-2); color: var(--dr-text); font: inherit; font-size: 13px; outline: none; transition: border-color .15s ease, box-shadow .15s ease; }
 .dsr-input.has-action { padding-right: 48px; }
 .dsr-input::placeholder { color: var(--dr-text-3); }
 .dsr-input:hover:not(:disabled) { border-color: var(--dr-accent); }
 .dsr-input:focus { border-color: var(--dr-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--dr-accent) 16%, transparent); }
 .dsr-input:disabled { opacity: .55; cursor: not-allowed; }
-.dsr-inline-btn { position: absolute; top: 50%; right: 5px; transform: translateY(-50%); height: 28px; padding: 0 8px; border: 0; border-radius: 7px; background: transparent; color: var(--dr-text-3); font: inherit; font-size: 11px; cursor: pointer; }
+.dsr-inline-btn { position: absolute; top: 50%; right: 5px; transform: translateY(-50%); min-height: 34px; padding: 0 10px; border: 0; border-radius: 7px; background: transparent; color: var(--dr-text-3); font: inherit; font-size: 11px; cursor: pointer; }
 .dsr-inline-btn:hover { color: var(--dr-text); background: var(--dr-surface); }
 .dsr-switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--dr-border); cursor: pointer; }
 .dsr-switch-copy { display: flex; flex-direction: column; gap: 2px; }
@@ -101,19 +104,20 @@ const STYLES = `
 .dsr-qr-box { flex: none; width: 148px; height: 148px; padding: 6px; border-radius: 14px; background: #fff; border: 1px solid rgba(0, 0, 0, .08); box-shadow: 0 4px 18px rgba(0, 0, 0, .12); }
 .dsr-qr-box img { display: block; width: 100%; height: 100%; }
 .dsr-qr-placeholder { width: 100%; height: 100%; border-radius: 8px; background: #f2f4f7; }
+.dsr-qr-expired { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; padding: 10px; border-radius: 8px; background: #f3f5f8; color: #5f6b7a; font-size: 12px; line-height: 1.6; text-align: center; }
 .dsr-pair-main { display: flex; flex: 1; flex-direction: column; gap: 7px; min-width: 190px; }
 .dsr-pair-code-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .dsr-pair-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 27px; line-height: 1.2; font-weight: 650; letter-spacing: .1em; font-variant-numeric: tabular-nums; }
 .dsr-expired-chip { padding: 1px 7px; border-radius: 999px; color: var(--dr-warn); background: color-mix(in srgb, var(--dr-warn) 13%, transparent); font-size: 11px; font-weight: 600; }
 .dsr-pair-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-top: 1px; }
-.dsr-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 32px; padding: 0 11px; border: 1px solid var(--dr-border-strong); border-radius: 9px; background: var(--dr-surface); color: var(--dr-text); font: inherit; font-size: 12px; font-weight: 550; cursor: pointer; white-space: nowrap; transition: background .15s ease, border-color .15s ease, color .15s ease; }
+.dsr-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 36px; padding: 0 11px; border: 1px solid var(--dr-border-strong); border-radius: 9px; background: var(--dr-surface); color: var(--dr-text); font: inherit; font-size: 12px; font-weight: 550; cursor: pointer; white-space: nowrap; transition: background .15s ease, border-color .15s ease, color .15s ease; }
 .dsr-btn:hover:not(:disabled) { background: var(--dr-surface-2); }
 .dsr-btn:disabled { opacity: .5; cursor: default; }
-.dsr-btn-primary { border-color: transparent; background: var(--dr-accent); color: #fff; }
-.dsr-btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
+.dsr-btn-primary { border-color: transparent; background: var(--dr-accent-fill); color: var(--dr-accent-fg); }
+.dsr-btn-primary:hover:not(:disabled) { background: var(--dr-accent-hover); }
 .dsr-btn-danger { border-color: color-mix(in srgb, var(--dr-bad) 34%, transparent); color: var(--dr-bad); background: transparent; }
 .dsr-btn-danger:hover:not(:disabled) { background: color-mix(in srgb, var(--dr-bad) 8%, transparent); }
-.dsr-link { display: inline-flex; align-items: center; min-height: 32px; padding: 0 4px; border-radius: 6px; color: var(--dr-link); font-size: 12px; text-decoration: none; }
+.dsr-link { display: inline-flex; align-items: center; min-height: 36px; padding: 0 4px; border-radius: 6px; color: var(--dr-link); font-size: 12px; text-decoration: none; }
 .dsr-link:hover { text-decoration: underline; }
 .dsr-notice { padding: 9px 11px; border: 1px solid var(--dr-border); border-radius: 10px; font-size: 12px; line-height: 1.5; }
 .dsr-notice.ok { color: var(--dr-ok); border-color: color-mix(in srgb, var(--dr-ok) 30%, var(--dr-border)); }
@@ -130,6 +134,10 @@ const STYLES = `
 .dsr-page button:focus-visible, .dsr-page input:focus-visible, .dsr-page a:focus-visible { outline: 2px solid var(--dr-accent); outline-offset: 2px; }
 .dsr-page *, .dsr-page *::before, .dsr-page *::after { box-sizing: border-box; }
 @media (max-width: 520px) {
+  .dsr-btn, .dsr-link { min-height: 44px; }
+  .dsr-input { height: 48px; }
+  .dsr-input.has-action { padding-right: 62px; }
+  .dsr-inline-btn { min-height: 44px; width: 56px; right: 2px; }
   .dsr-pair-body { align-items: flex-start; }
   .dsr-qr-box { margin: 0 auto; }
   .dsr-pair-main { flex-basis: 100%; }
@@ -217,10 +225,16 @@ export function RemoteSection(props: RemoteSectionProps): ReactElement {
     if (refreshing) return
     setRefreshing(true)
     setNotice(null)
-    const result = await fn()
-    setRefreshing(false)
-    if (result === null) return
-    setNotice(result ? { ok: true, text: okText } : { ok: false, text: failText })
+    try {
+      const result = await fn()
+      if (result === null) return
+      setNotice(result ? { ok: true, text: okText } : { ok: false, text: failText })
+    } catch (error) {
+      const message = error instanceof Error && error.message ? error.message : failText
+      setNotice({ ok: false, text: message })
+    } finally {
+      setRefreshing(false)
+    }
   }
 
   if (snapshot.status === 'loading') {
@@ -367,7 +381,7 @@ export function RemoteSection(props: RemoteSectionProps): ReactElement {
             </div>
           </div>
           <div className="dsr-pair-body">
-            <div className="dsr-qr-box"><PairQr text={pairUrl} /></div>
+            <div className="dsr-qr-box">{pairExpired || pairUrl === '' ? <div className="dsr-qr-expired">二维码已过期<br />请刷新配对码</div> : <PairQr text={pairUrl} />}</div>
             <div className="dsr-pair-main">
               <div className="dsr-pair-code-line">
                 <span className="dsr-pair-code" aria-label={'配对码 ' + remote.pair.code}>{formatCode(remote.pair.code)}</span>
@@ -417,25 +431,29 @@ function revokeHooked(source: RemoteConfigSource): Promise<boolean | null> {
  * permission-granted context — dsh's settings webview can refuse it — so a
  * hidden-textarea execCommand fallback keeps the copy working there.
  */
-function copyText(text: string): Promise<boolean> {
-  return navigator.clipboard.writeText(text)
-    .then(() => true)
-    .catch(async () => {
-      try {
-        const area = document.createElement('textarea')
-        area.value = text
-        area.setAttribute('readonly', '')
-        area.style.position = 'fixed'
-        area.style.opacity = '0'
-        document.body.appendChild(area)
-        area.select()
-        const ok = document.execCommand('copy')
-        area.remove()
-        return ok
-      } catch {
-        return false
-      }
-    })
+async function copyText(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      await navigator.clipboard.writeText(text)
+      return true
+    }
+  } catch {
+    // Fall through to the execCommand path used by older webviews.
+  }
+  try {
+    const area = document.createElement('textarea')
+    area.value = text
+    area.setAttribute('readonly', '')
+    area.style.position = 'fixed'
+    area.style.opacity = '0'
+    document.body.appendChild(area)
+    area.select()
+    const ok = document.execCommand('copy')
+    area.remove()
+    return ok
+  } catch {
+    return false
+  }
 }
 
 /**
@@ -454,6 +472,7 @@ interface QrFactory {
 function PairQr(props: { text: string }): ReactElement | null {
   const [dataUrl, setDataUrl] = useState('')
   useEffect(() => {
+    setDataUrl('')
     let alive = true
     void import('qrcode-generator').then((mod) => {
       if (!alive) return

@@ -6,6 +6,15 @@ each package versioned independently (semver).
 
 ## relay-server
 
+### 0.1.9 - 2026-12-15
+
+#### Fixed
+
+- Admin console UI hardening: logout now stops polling, invalidates in-flight
+  state requests and reports a failed logout instead of pretending to sign out.
+- Periodic refreshes keep keyboard focus on the same control and keep expanded
+  token lists open; action buttons use safer contrast and larger touch targets.
+
 ### 0.1.8 - 2026-12-15
 
 #### Changed
@@ -138,6 +147,15 @@ each package versioned independently (semver).
   sessions, admin console, JSONL store (sha256-only on disk).
 
 ## dsh-remote
+
+### 0.2.5 - 2026-12-15
+
+#### Fixed
+
+- 「手机连接」settings UI hardening: action callbacks now always clear their
+  busy state (even when the clipboard API is missing), QR codes reset while a
+  new code renders and expire visually instead of staying scannable, and
+  fallback status colors and touch targets meet accessibility contrast/size.
 
 ### 0.2.4 - 2026-12-15
 
