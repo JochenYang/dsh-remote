@@ -20,7 +20,7 @@ import { T } from './frames.js'
 import { HttpPlane } from './http-plane.js'
 import { loadIdentity } from './identity.js'
 import { registerRemoteRoutes } from './routes.js'
-import { createUpstreamCookieAuth, type BrowserConnectionAuthorizer } from './upstream-auth.js'
+import { createUpstreamAuth, type ConnectionService } from './upstream-auth.js'
 import { WsPlane } from './ws-plane.js'
 
 /** Cordis plugin name. */
@@ -52,19 +52,23 @@ export async function apply(ctx: Context, config: RemoteSettings): Promise<void>
       const origin = (): string => `http://127.0.0.1:${webCtx.webServer.port}`
       const logWarn = (message: string): void => log.warn(message)
 
-      // Modern dsh guards its web API behind an authority-bound browser cookie
-      // (see src/upstream-auth.ts). Bridge it so the phone's tunneled requests
-      // authenticate as the loopback client they actually are; on older harness
-      // builds the auth owner is a pass-through and nothing changes.
-      const auth = createUpstreamCookieAuth(origin, () => {
-        // `ctx.get` returns a cordis tracing proxy whose wrapped service methods
-        // lose `this` (they read `this.browserAuth` against the proxy and get
-        // undefined). The proxy's `cordis.original` symbol yields the raw
-        // service; its `browserAuth` instance owns the launch token + secret.
+      // Modern dsh guards its pages and API behind Connection-authenticated
+      // credentials (see src/upstream-auth.ts). Register a private auth
+      // provider + owner Peer for the tunnel's upstream requests, falling back
+      // to the legacy BrowserAuth cookie mint on older harness builds.
+      const auth = createUpstreamAuth(origin, () => {
         const service = webCtx.get('connection')
         if (service === undefined || service === null) return undefined
-        const raw = service[Symbol.for('cordis.original')] ?? service
-        return (raw as { browserAuth?: BrowserConnectionAuthorizer }).browserAuth
+        return service as unknown as ConnectionService
+      }, logWarn)
+      // Connection auth providers are a nested service: inject the exact key
+      // so the provider registration and its owner Peer are owned by this
+      // plugin's context (and unload with it). The callback never runs on
+      // harness builds that predate the provider surface.
+      webCtx.inject(['connection', 'connection.authentication'], (authCtx) => {
+        const service = authCtx.get('connection')
+        if (service === undefined || service === null) return
+        authCtx.effect(() => auth.bindProvider(service as unknown as ConnectionService), 'dsh-remote: upstream auth provider')
       })
 
       const agent = new RelayAgent({

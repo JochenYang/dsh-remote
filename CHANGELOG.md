@@ -6,6 +6,14 @@ each package versioned independently (semver).
 
 ## relay-server
 
+### 0.1.8 - 2026-12-15
+
+#### Changed
+
+- The `/admin` console, `/pair` page and landing page were redesigned: overview
+  stat tiles, clearer device cards and pairing-code panel, collapsible token
+  table, an inline confirm dialog, and responsive layouts for phone widths.
+
 ### 0.1.7 - 2026-11-05
 
 #### Fixed
@@ -130,6 +138,25 @@ each package versioned independently (semver).
   sessions, admin console, JSONL store (sha256-only on disk).
 
 ## dsh-remote
+
+### 0.2.4 - 2026-12-15
+
+#### Fixed
+
+- dsh 0.3.0-rc.2 moved browser authentication out of Connection's `browserAuth`
+  into the `connection.authentication` provider registry, so the plugin's
+  cookie bridge found nothing and every tunneled page and /api request got
+  401 `unauthorized`. The plugin now registers a Connection auth provider and
+  holds a plugin-owned owner Peer for tunnel traffic, proving it with a
+  random per-process request header attached only to its local upstream
+  requests; the legacy BrowserAuth cookie path stays as the fallback for
+  older dsh builds.
+
+#### Changed
+
+- The「手机连接」settings page was redesigned: a connection-state hero with
+  relay and phone status, a grouped config card with masked-token toggle and
+  switch control, a clearer pairing QR panel, plus loading and error states.
 
 ### 0.2.3 - 2026-11-05
 

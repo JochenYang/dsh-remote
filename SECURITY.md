@@ -21,8 +21,12 @@ public issues for anything that looks exploitable.
   HTTP also degrades phone-side Secure Context APIs.
 - The `dsh-remote` plugin forwards tunnel traffic to the local dsh web server
   with browser-trust headers stripped — the local server sees it as the
-  loopback client it physically is. The trust boundary for phones lives in the
-  relay's session auth (HttpOnly cookie bound to a pairing token).
+  loopback client it physically is. On dsh 0.3.0+ that traffic is admitted by
+  a Connection authentication provider and a plugin-owned owner Peer, using a
+  random per-process header attached only to the plugin's local upstream
+  requests (never persisted, never sent to the phone); older builds use the
+  in-process BrowserAuth cookie exchange. The trust boundary for phones lives
+  in the relay's session auth (HttpOnly cookie bound to a pairing token).
 - The admin console is disabled unless `--admin-token` is configured, and has
   its own session store and rate limiting.
 

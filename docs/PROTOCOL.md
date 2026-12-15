@@ -145,7 +145,8 @@ host 在本地使用 Node 原生 `WebSocket`（globalThis，Node 22+）连接
 > 此后 HTTP 与 WS upgrade 均携带该 cookie；`/api/*`（含事件流
 > `/api/remote.mux`）透传 dsh 原生命名，
 > App 直接复用 dsh 的 `client-request` 包络，无需 dsh 侧 Bearer 凭证
-> （host 插件为每条上游请求补浏览器会话 cookie，与浏览器流一致）。
+> （host 插件为每条上游请求补本机 dsh 认证：dsh 0.3.0+ 为 Connection 认证
+> provider 校验的随机进程内请求头与 owner Peer，老版为进程内换取的浏览器会话 cookie）。
 
 ## 9. Relay 数据存储（JSONL，原子追加）
 

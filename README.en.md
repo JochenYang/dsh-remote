@@ -78,8 +78,8 @@ cannot break the phone layout from here.
 challenge-response; the relay persists only `sha256(code)` / `sha256(token)`
 and scrubs its logs; phones authenticate through an HttpOnly session cookie,
 the admin console keeps its own password and session store, and modern dsh's
-browser-session auth is bridged in-process by the host plugin (the launch token
-never reaches the phone). Always deploy behind TLS.
+page/API auth is bridged in-process by the host plugin (its credentials never
+reach the phone). Always deploy behind TLS.
 
 - Full threat model and reporting: [SECURITY.md](./SECURITY.md)
 - Wire formats and protocol promises: [docs/PROTOCOL.md](./docs/PROTOCOL.md)

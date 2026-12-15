@@ -3,8 +3,8 @@
  *
  * `ws-open` makes us dial the same path on the local dsh web server; after
  * `ws-open-ok`, `ws-frame` traffic flows both ways and `ws-close` tears the
- * full link down. The local socket is the `ws` client so the upstream
- * browser-session cookie (modern dsh authentication) can be attached on the
+ * full link down. The local socket is the `ws` client so the upstream auth
+ * headers (modern or legacy dsh authentication) can be attached on the
  * upgrade; sub-protocols are forwarded from the phone's handshake.
  */
 
@@ -12,7 +12,7 @@ import { WebSocket as WsClient } from 'ws'
 import { T } from './frames.js'
 import type { Frame } from './agent.js'
 import type { Send } from './http-plane.js'
-import type { UpstreamCookieAuth } from './upstream-auth.js'
+import type { UpstreamAuth } from './upstream-auth.js'
 
 interface Bridge {
   ws: WsClient | null
@@ -26,11 +26,11 @@ export interface WsPlaneOptions {
   log: (message: string) => void
   send: Send
   /**
-   * Upstream browser-session cookie owner. When present, its cookie is attached
-   * to the local upgrade (modern dsh demands it). Absent (older harness) = no
-   * cookie, matching the previous pass-through dial.
+   * Upstream authentication owner. When present, its headers are attached to
+   * the local upgrade (modern dsh demands credentials). Absent (older harness)
+   * = no credentials, matching the previous pass-through dial.
    */
-  auth?: UpstreamCookieAuth
+  auth?: UpstreamAuth
 }
 
 export class WsPlane {
@@ -88,14 +88,14 @@ export class WsPlane {
       .map(part => part.trim())
       .filter(part => part !== '')
 
-    const cookie = this.options.auth?.cookie()
+    const authHeaders = this.options.auth?.headers()
     const address = this.options.origin().replace(/^http/, 'ws') + path
 
     let ws: WsClient
     try {
-      ws = cookie === undefined
+      ws = authHeaders === undefined
         ? new WsClient(address, protocols)
-        : new WsClient(address, protocols, { headers: { cookie } })
+        : new WsClient(address, protocols, { headers: authHeaders })
     } catch (error) {
       this.bridges.delete(id)
       this.options.send({ t: T.WS_OPEN_ERR, id, reason: (error as Error).message })

@@ -1,6 +1,6 @@
 {
   "name": "dsh-remote",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Mobile remote plugin for DeepSeek Harness: the desktop host agent of the dsh-remote tunnel. Bridges a phone browser to the local dsh web server through a self-hosted relay (HTTP reverse proxy + WebSocket frame forwarding).",
   "type": "module",
   "main": "lib/index.js",
@@ -48,6 +48,7 @@
   "scripts": {
     "build": "esbuild src/index.ts --bundle --platform=node --format=esm --outfile=lib/index.js --external:@deepseek-ai/* --external:ws",
     "build:client": "node scripts/build-client.mjs",
+    "test": "node --test test/*.test.mjs",
     "typecheck": "tsc --noEmit",
     "typecheck:client": "tsc -p tsconfig.client.json --noEmit",
     "pack": "node scripts/pack.mjs",

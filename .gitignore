@@ -13,3 +13,6 @@ relay-server/dist/
 # environment
 .env
 .env.*
+
+# local scratch space (e2e harnesses, probe scripts)
+.tmp/

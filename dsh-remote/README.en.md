@@ -116,6 +116,7 @@ Wire formats, handshake flow and security parameters: [docs/PROTOCOL.md](../docs
 pnpm build            # host-side build (esbuild, no type checking)
 pnpm typecheck        # host-side type gate
 pnpm typecheck:client # settings-page client type gate
+pnpm test             # upstream-auth bridge unit tests
 pnpm pack             # pack the tgz
 ```
 
@@ -129,10 +130,14 @@ pnpm pack             # pack the tgz
   live in the relay. It forwards tunneled traffic as the loopback client it
   physically is, keeps the token local, and never logs codes, challenges or
   tokens.
-- Modern dsh's browser-session cookie (`client-connection`) is bridged in
-  process from the Connection launch token; the token never reaches the phone,
-  and older dsh builds pass through unchanged. Event-stream paths follow the
-  running dsh (`/events/*` became `/api/remote.mux`).
+- dsh page/API authentication is bridged in-process: from 0.3.0 the plugin
+  registers a Connection authentication provider that accepts only its own
+  random per-process request header (`x-dsh-remote-peer`) and holds an owner
+  Peer — the header is attached only to the plugin's requests to the local dsh
+  server, never persisted or sent to the phone. Older dsh still uses the
+  Connection browserAuth launch-token cookie path; builds with no auth surface
+  pass through unchanged. Event-stream paths follow the running dsh
+  (`/events/*` became `/api/remote.mux`).
 
 Full trust model: [SECURITY.md](../SECURITY.md); frames and handshake
 parameters: [docs/PROTOCOL.md](../docs/PROTOCOL.md).

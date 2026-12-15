@@ -34,5 +34,7 @@ await writeFile(join(staging, 'package.json'), `${JSON.stringify(shipped, null, 
 await cp(join(pkgDir, 'lib'), join(staging, 'lib'), { recursive: true })
 await cp(join(pkgDir, 'cordis.patch.yml'), join(staging, 'cordis.patch.yml'))
 await cp(join(pkgDir, 'README.md'), join(staging, 'README.md'))
+await cp(join(pkgDir, 'README.en.md'), join(staging, 'README.en.md'))
+await cp(join(pkgDir, 'LICENSE'), join(staging, 'LICENSE'))
 execSync('pnpm pack --pack-destination ..', { cwd: staging, stdio: 'inherit' })
 await rm(staging, { recursive: true, force: true })

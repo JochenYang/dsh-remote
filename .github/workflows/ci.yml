@@ -32,6 +32,9 @@ jobs:
       - name: Syntax check
         run: node --check lib/index.js
         working-directory: dsh-remote
+      - name: Test
+        run: pnpm test
+        working-directory: dsh-remote
 
   relay-server:
     runs-on: ubuntu-latest

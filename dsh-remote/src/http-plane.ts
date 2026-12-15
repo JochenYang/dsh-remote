@@ -12,7 +12,7 @@ import { HTTP_CHUNK_BYTES, T } from './frames.js'
 import type { Frame } from './agent.js'
 import { injectHostTransport } from './host-transport.js'
 import { injectMobileShim } from './mobile-shim.js'
-import type { UpstreamCookieAuth } from './upstream-auth.js'
+import { TUNNEL_AUTH_HEADER, type UpstreamAuth } from './upstream-auth.js'
 
 export type Send = (frame: Frame) => void
 
@@ -47,6 +47,11 @@ const REQUEST_FORBIDDEN = new Set([
   'sec-ch-ua-mobile',
   'sec-ch-ua-platform',
   'referer',
+  // The phone's relay session cookie belongs to the relay; upstream
+  // credentials come only from the auth bridge below.
+  'cookie',
+  // Never let a phone-supplied value reach the upstream auth bridge.
+  TUNNEL_AUTH_HEADER,
 ])
 
 const RESPONSE_FORBIDDEN = new Set([
@@ -84,11 +89,11 @@ export interface HttpPlaneOptions {
   log: (message: string) => void
   send: Send
   /**
-   * Upstream browser-session cookie owner. When present, its cookie is attached
-   * to every upstream request (modern dsh demands it) and a 401 triggers one
-   * refresh-and-retry. Absent (older harness) = pass-through, unchanged.
+   * Upstream authentication owner. When present, its headers are attached to
+   * every upstream request (modern dsh demands credentials) and a 401 triggers
+   * one refresh-and-retry. Absent (older harness) = pass-through, unchanged.
    */
-  auth?: UpstreamCookieAuth
+  auth?: UpstreamAuth
 }
 
 export class HttpPlane {
@@ -159,7 +164,7 @@ export class HttpPlane {
 
   /**
    * One upstream fetch for a pending request, rebuilt each call so the auth
-   * cookie is read fresh (a refresh changes it between the 401 and the retry).
+   * headers are read fresh (a refresh changes them between the 401 and the retry).
    */
   private async fetchUpstream(pending: Pending, signal: AbortSignal): Promise<Response> {
     const method = pending.method
@@ -179,8 +184,10 @@ export class HttpPlane {
     // plain bytes (content-encoding is stripped from the response head).
     headers['accept-encoding'] = 'identity'
     if (this.options.auth !== undefined) {
-      const cookie = this.options.auth.cookie()
-      if (cookie !== undefined) headers.cookie = cookie
+      const authHeaders = this.options.auth.headers()
+      if (authHeaders !== undefined) {
+        for (const [key, value] of Object.entries(authHeaders)) headers[key.toLowerCase()] = value
+      }
     }
 
     return fetch(this.options.origin() + pending.path + pending.query, {
@@ -198,8 +205,9 @@ export class HttpPlane {
 
     let response = await this.fetchUpstream(pending, controller.signal)
     if (response.status === 401 && this.options.auth !== undefined) {
-      // Fresh cookie (or a re-minted one after an upstream restart) solves a
-      // stale-signature rejection; retry once, keeping the phone's view clean.
+      // Fresh credentials (or a re-minted legacy cookie after an upstream
+      // restart) solve a stale-signature rejection; retry once so the phone
+      // keeps a clean view.
       this.options.auth.refresh()
       try { await response.body?.cancel() } catch { /* stream already consumed */ }
       response = await this.fetchUpstream(pending, controller.signal)

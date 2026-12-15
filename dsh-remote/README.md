@@ -103,6 +103,7 @@ dsh plugin --profile web add ./dsh-remote-<ver>.tgz
 pnpm build            # host 端构建（esbuild，不做类型检查）
 pnpm typecheck        # host 端类型门
 pnpm typecheck:client # 设置页 client 类型门
+pnpm test             # 上游认证桥接单元测试
 pnpm pack             # 打包 tgz
 ```
 
@@ -113,10 +114,11 @@ pnpm pack             # 打包 tgz
 
 - 本插件不做二次鉴权：`HOST_TOKEN` 与手机会话认证都属于 relay，插件把隧道流量当作
   回环客户端转发，令牌只存本机，日志不打印 code/challenge/token。
-- 新版 dsh 的浏览器会话 cookie（`client-connection`）由插件在进程内桥接：用
-  Connection 启动令牌换取绑定回环 authority 的 cookie 并附到隧道流量上，令牌绝不
-  下发手机；老版 dsh 无此服务时自动透传。事件流路径以当前 dsh 为准
-  （旧 `/events/*` 已改为 `/api/remote.mux`）。
+- dsh 的页面/API 认证由插件在进程内桥接：0.3.0 起在 `connection.authentication`
+  注册只认插件随机生成请求头（`x-dsh-remote-peer`）的认证 provider，并持有一个
+  owner Peer——请求头只附在插件发往本机 dsh 的流量上，不落盘、不下发手机。老版
+  dsh 仍走 Connection browserAuth 的启动令牌换 cookie 路径；没有认证服务的构建
+  自动透传。事件流路径以当前 dsh 为准（旧 `/events/*` 已改为 `/api/remote.mux`）。
 
 完整信任模型见 [SECURITY.md](../SECURITY.md)；协议帧格式与握手参数见
 [docs/PROTOCOL.md](../docs/PROTOCOL.md)。

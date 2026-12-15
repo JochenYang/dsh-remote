@@ -67,8 +67,8 @@ viewport meta，不碰上游的类名与结构，因此上游再改版不会把�
 
 `HOST_TOKEN` 是 relay 的唯一信任边界；配对走一次性挑战-响应，中继落盘只存
 `sha256(code)` / `sha256(token)`，日志脱敏；手机经 HttpOnly 会话 cookie 认证，
-管理台独立口令与会话；新版 dsh 的浏览器会话认证由插件在进程内桥接（启动令牌
-绝不下发手机）。部署必须置于 TLS 之后。
+管理台独立口令与会话；dsh 的页面/API 认证由插件在进程内桥接（认证凭据绝不
+下发手机）。部署必须置于 TLS 之后。
 
 - 完整威胁模型与报告渠道：[SECURITY.md](./SECURITY.md)
 - 帧格式与协议层承诺：[docs/PROTOCOL.md](./docs/PROTOCOL.md)
