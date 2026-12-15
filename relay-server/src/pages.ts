@@ -125,12 +125,32 @@ export function pairHtml(): string {
           }
         });
         // Scan flow: a ?code= query prefills the pairing code and submits.
-        var params = new URLSearchParams(window.location.search);
-        var pre = params.get('code');
-        if (pre) {
-          input.value = pre;
-          btn.disabled = true;
-          form.dispatchEvent(new Event('submit'));
+        function continueWithQuery() {
+          var params = new URLSearchParams(window.location.search);
+          var pre = params.get('code');
+          if (pre) {
+            input.value = pre;
+            btn.disabled = true;
+            form.dispatchEvent(new Event('submit'));
+          }
+        }
+        function savedSession() {
+          try {
+            var token = localStorage.getItem('dsh-relay-token');
+            var device = localStorage.getItem('dsh-relay-device');
+            return token && device && /^[a-f0-9]{32}$/.test(device) ? { token: token, deviceId: device } : null;
+          } catch (e) { return null; }
+        }
+        var saved = savedSession();
+        if (saved) {
+          // The relay cookie is memory-only and SameSite=Strict (a cross-site
+          // click may not send it), but the long-lived token survives both.
+          // Re-claim a session instead of asking for a pairing code again.
+          fetch('/d/' + encodeURIComponent(saved.deviceId) + '/__claim', { headers: { 'x-dsh-relay-token': saved.token } })
+            .then(function (res) { if (res.status === 200) location.replace('/d/' + encodeURIComponent(saved.deviceId) + '/'); else continueWithQuery(); })
+            .catch(continueWithQuery);
+        } else {
+          continueWithQuery();
         }
       })();
     </script>

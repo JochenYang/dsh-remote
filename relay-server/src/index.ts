@@ -144,7 +144,12 @@ export class RelayServer {
     }
 
     if (url.pathname === '/pair') {
-      if (method === 'GET') return this.html(res, 200, pairHtml())
+      if (method === 'GET') {
+        // Still-identified visitors should not be asked for a pairing code again.
+        const known = this.deviceFromCookie(req)
+        if (known !== null) return this.redirect(res, `/d/${encodeURIComponent(known)}/`)
+        return this.html(res, 200, pairHtml())
+      }
       if (method === 'POST') return this.onPair(req, res)
       return this.plain(res, 405, 'method not allowed')
     }

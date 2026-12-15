@@ -219,6 +219,9 @@ async function main() {
   const phoneCookie = (claim.headers.get('set-cookie') || '').split(';')[0]
   check('phone claim issues a session cookie', claim.ok && phoneCookie.startsWith('dsh-relay='))
 
+  const pairedPairPage = await fetch(`${BASE}/pair`, { headers: { cookie: phoneCookie }, redirect: 'manual' })
+  check('paired browser visiting /pair is sent to its device', pairedPairPage.status === 302 && pairedPairPage.headers.get('location') === `/d/${DEVICE_ID}/`)
+
   const bridge = await openBridge(phoneCookie)
   bridge.send('ping')
   const delivered = await waitFor(() => hostInbox.some(

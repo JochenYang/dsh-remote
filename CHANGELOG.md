@@ -6,6 +6,17 @@ each package versioned independently (semver).
 
 ## relay-server
 
+### 0.1.10 - 2026-12-15
+
+#### Fixed
+
+- A paired phone opening the old `/pair?code=…` link again was asked for the
+  pairing code although its session was still valid. A GET `/pair` with a live
+  `dsh-relay` cookie now redirects straight to `/d/<deviceId>/`; and when the
+  memory-only cookie is gone (relay restart, 7-day sliding expiry or a
+  SameSite=Strict cross-site hop) the page re-claims a session from the
+  long-lived token saved in localStorage instead of showing the code form.
+
 ### 0.1.9 - 2026-12-15
 
 #### Fixed

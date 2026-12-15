@@ -125,7 +125,7 @@ host 在本地使用 Node 原生 `WebSocket`（globalThis，Node 22+）连接
 | 路由 | 说明 |
 |---|---|
 | `/` | 首页（项目名 + 二维码/配对码入口） |
-| `/pair` | 配对页：GET 表单页，POST `{code}` 换挑战，成功后保存 token 到 localStorage 并 `302 → /d/<deviceId>/` |
+| `/pair` | 配对页：GET 表单页（已有有效会话的浏览器直接 `302 → /d/<deviceId>/`），POST `{code}` 换挑战，成功后保存 token 到 localStorage 并 `302 → /d/<deviceId>/`；再次打开时页面脚本会用已存的 token 自动换会话 |
 | `/manifest.webmanifest` | 静态 PWA manifest（无鉴权；浏览器拉取 manifest 时 `credentials: 'omit'`，永远到不了 cookie 回退） |
 | `/d/<deviceId>/*` | 主代理入口：静态资源 + API 一律转发；用户受持 token 会话保护（页面内 WS 握手带 token 在上行请求头 `x-dsh-relay-token` 中） |
 
